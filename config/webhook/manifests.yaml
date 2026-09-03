@@ -10,6 +10,26 @@ webhooks:
     service:
       name: webhook-service
       namespace: system
+      path: /mutate-ndb-nutanix-com-v1alpha1-containerdatabase
+  failurePolicy: Fail
+  name: mcontainerdatabase.kb.io
+  rules:
+  - apiGroups:
+    - ndb.nutanix.com
+    apiVersions:
+    - v1alpha1
+    operations:
+    - CREATE
+    - UPDATE
+    resources:
+    - containerdatabases
+  sideEffects: None
+- admissionReviewVersions:
+  - v1
+  clientConfig:
+    service:
+      name: webhook-service
+      namespace: system
       path: /mutate-ndb-nutanix-com-v1alpha1-database
   failurePolicy: Fail
   name: mdatabase.kb.io
@@ -30,6 +50,26 @@ kind: ValidatingWebhookConfiguration
 metadata:
   name: validating-webhook-configuration
 webhooks:
+- admissionReviewVersions:
+  - v1
+  clientConfig:
+    service:
+      name: webhook-service
+      namespace: system
+      path: /validate-ndb-nutanix-com-v1alpha1-containerdatabase
+  failurePolicy: Fail
+  name: vcontainerdatabase.kb.io
+  rules:
+  - apiGroups:
+    - ndb.nutanix.com
+    apiVersions:
+    - v1alpha1
+    operations:
+    - CREATE
+    - UPDATE
+    resources:
+    - containerdatabases
+  sideEffects: None
 - admissionReviewVersions:
   - v1
   clientConfig:

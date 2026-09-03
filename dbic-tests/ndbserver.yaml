@@ -1,0 +1,11 @@
+# ndbserver.yaml
+apiVersion: ndb.nutanix.com/v1alpha1
+kind: NDBServer
+metadata:
+  name: smsp-ndb
+spec:
+  server: https://10.21.26.106/era/v0.9   # e.g. https://10.101.191.51/era/v0.9
+  credentialSecretRef:
+    name: ndb-secret
+    namespace: ndb-secret
+  skipCertificateVerification: true

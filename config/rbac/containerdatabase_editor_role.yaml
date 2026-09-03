@@ -1,0 +1,32 @@
+# permissions for end users to edit containerdatabases.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: containerdatabase-editor-role
+rules:
+- apiGroups:
+  - ndb.nutanix.com
+  resources:
+  - containerdatabases
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+- apiGroups:
+  - ndb.nutanix.com
+  resources:
+  - containerdatabases/scale
+  verbs:
+  - get
+  - patch
+  - update
+- apiGroups:
+  - ndb.nutanix.com
+  resources:
+  - containerdatabases/status
+  verbs:
+  - get

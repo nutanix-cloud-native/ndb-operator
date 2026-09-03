@@ -1,0 +1,41 @@
+apiVersion: ndb.nutanix.com/v1alpha1
+kind: ContainerDatabase
+metadata:
+  name: postgres-dbic-3
+  namespace: default
+spec:
+  ndbRef: smsp-ndb
+  description: PostgreSQL database in containers
+
+  kubernetesClusterRef:
+    extId: "01a018bd-a9e6-75a7-844d-3be39cccdaf7"
+
+  namespace: default
+
+  credentialsSecretRef:
+    name: cnpg-secret
+    # usernameKey: username
+    # passwordKey: password
+
+  storage:
+    size: 25Gi
+
+  # Total instances, including the primary.
+  replicas: 3
+
+  profiles:
+    software:
+      extId: "01a01986-9ac9-74b4-b25f-af5d1913296c"
+    compute:
+      extId: "01a018cb-3af0-72d8-b026-0e019d1e7d30"
+    databaseParameters:
+      extId: "3b8882f3-b3c8-4d30-9b29-16c8a6cdb9f7"
+    # network:
+    #   extId: "01a01967-c2f3-7850-a016-d337386d6daa"
+
+  # Include only when the network profile supports address selection.
+  # requestedIP: <available-ipv4-address>
+
+  # databaseProperties:
+  #   - key: max_connections
+  #     value: "200"

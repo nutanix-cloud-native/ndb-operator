@@ -42,6 +42,7 @@ rules:
 - apiGroups:
   - ndb.nutanix.com
   resources:
+  - containerdatabases
   - databases
   - ndbservers
   verbs:
@@ -55,6 +56,7 @@ rules:
 - apiGroups:
   - ndb.nutanix.com
   resources:
+  - containerdatabases/finalizers
   - databases/finalizers
   - ndbservers/finalizers
   verbs:
@@ -62,6 +64,8 @@ rules:
 - apiGroups:
   - ndb.nutanix.com
   resources:
+  - containerdatabases/scale
+  - containerdatabases/status
   - databases/status
   - ndbservers/status
   verbs:

@@ -1,0 +1,16 @@
+package networks
+
+
+// This file holds the request struct for the ListNetworks operation.
+
+type ListNetworksRequest struct {
+	
+	Page_ *int
+	
+	Limit_ *int
+	
+	Filter_ *string
+	
+	Orderby_ *string
+}
+

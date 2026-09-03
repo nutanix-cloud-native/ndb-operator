@@ -1,0 +1,71 @@
+# Replace every placeholder external ID before applying these examples.
+apiVersion: ndb.nutanix.com/v1alpha1
+kind: ContainerDatabase
+metadata:
+  name: postgres-si
+spec:
+  ndbRef: ndb
+  description: PostgreSQL single-instance container database
+  kubernetesClusterRef:
+    extId: 00000000-0000-0000-0000-000000000001
+  namespace: default
+  credentialsSecretRef:
+    name: postgres-container-database-credentials
+  storage:
+    size: 25Gi
+  replicas: 1
+  profiles:
+    software:
+      extId: 00000000-0000-0000-0000-000000000002
+    compute:
+      extId: 00000000-0000-0000-0000-000000000003
+    databaseParameters:
+      extId: 00000000-0000-0000-0000-000000000004
+---
+apiVersion: ndb.nutanix.com/v1alpha1
+kind: ContainerDatabase
+metadata:
+  name: postgres-ha-two-node
+spec:
+  ndbRef: ndb
+  description: PostgreSQL two-node HA container database
+  kubernetesClusterRef:
+    extId: 00000000-0000-0000-0000-000000000001
+  namespace: default
+  credentialsSecretRef:
+    name: postgres-container-database-credentials
+  storage:
+    size: 25Gi
+  replicas: 2
+  profiles:
+    software:
+      extId: 00000000-0000-0000-0000-000000000002
+    compute:
+      extId: 00000000-0000-0000-0000-000000000003
+    databaseParameters:
+      extId: 00000000-0000-0000-0000-000000000004
+---
+apiVersion: ndb.nutanix.com/v1alpha1
+kind: ContainerDatabase
+metadata:
+  name: postgres-ha-three-node
+spec:
+  ndbRef: ndb
+  description: PostgreSQL three-node HA container database with an external network profile
+  kubernetesClusterRef:
+    extId: 00000000-0000-0000-0000-000000000001
+  namespace: default
+  credentialsSecretRef:
+    name: postgres-container-database-credentials
+  storage:
+    size: 25Gi
+  replicas: 3
+  profiles:
+    software:
+      extId: 00000000-0000-0000-0000-000000000002
+    compute:
+      extId: 00000000-0000-0000-0000-000000000003
+    databaseParameters:
+      extId: 00000000-0000-0000-0000-000000000004
+    network:
+      extId: 00000000-0000-0000-0000-000000000005
