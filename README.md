@@ -615,6 +615,41 @@ Oracle:
 ```
 
 
+### Create a ContainerDatabase Resource
+`ContainerDatabase` provisions PostgreSQL single-instance or HA databases through the NDB v4 API. It reuses `NDBServer` for the API endpoint and credentials, while database credentials are read from a Secret in the `ContainerDatabase` namespace.
+
+Examples for SI, two-node HA, and three-node HA are available in [config/samples/ndb_v1alpha1_containerdatabase.yaml](config/samples/ndb_v1alpha1_containerdatabase.yaml). Replace all Kubernetes cluster and profile external IDs before applying it.
+
+Set `spec.replicas` to the desired total number of PostgreSQL instances: `1` for a single instance, `2` for a primary with a synchronous replica, or `3` to add an asynchronous replica. Existing databases can only be scaled up. For example:
+
+```sh
+kubectl scale containerdatabase postgres-si --replicas=3
+```
+
+NDB v4 adds at most one node per scaling operation. When scaling directly from one to three replicas, the operator automatically completes the `1 -> 2` operation before submitting `2 -> 3`. During this process, `status.phase` is `Scaling` and `status.replicas` reports the observed total.
+
+The DB-in-containers workflow owns the generated Pods and Services. The operator does not duplicate those resources; it reports the read-write and optional read-only service name, host, endpoint, and port under `status.connectivity`. The endpoint uses the host returned by NDB when available and otherwise falls back to the Kubernetes service name.
+
+Selecting a compatible external network profile controls external exposure. `requestedIP` is optional and should only be used with a dedicated network profile that supports explicit address selection.
+
+Delete the `ContainerDatabase` resource to deprovision its NDB database. The finalizer remains until deletion is confirmed.
+
+Failed provisioning, scaling, or deletion operations are retried only when a new retry token is supplied:
+
+```sh
+kubectl annotate containerdatabase <name> \
+  containerdatabase.ndb.nutanix.com/retry="$(date +%s)" --overwrite
+```
+
+The operator stores non-secret NDB connection configuration and operation intent in status so accepted operations can be recovered after a restart or status-write conflict. If deletion cannot continue because NDB configuration is permanently unavailable or NDB rejects deletion, restore the referenced NDB credentials and retry. As a last resort, explicitly abandon external cleanup:
+
+```sh
+kubectl annotate containerdatabase <name> \
+  containerdatabase.ndb.nutanix.com/abandon=true
+```
+
+Abandoning cleanup removes the finalizer and may leave the external NDB database running.
+
 ### Deleting the Database resource
 To deregister the database and delete the VM run:
 ```sh

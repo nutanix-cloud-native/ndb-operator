@@ -107,6 +107,14 @@ func main() {
 		os.Exit(1)
 	}
 
+	if err = (&controllers.ContainerDatabaseReconciler{
+		Client: mgr.GetClient(),
+		Scheme: mgr.GetScheme(),
+	}).SetupWithManager(mgr); err != nil {
+		setupLog.Error(err, "unable to create controller", "controller", "ContainerDatabase")
+		os.Exit(1)
+	}
+
 	// checks if the webhooks are enabled using the environment variable
 	// default is "true". Hence if the env variable is not set, then the
 	// webhook will attempt to register with the controller manager while
@@ -116,6 +124,10 @@ func main() {
 		setupLog.Info("ENABLE_WEBHOOKS is set to True. Attempting to register the Webhook...")
 		if err = (&ndbv1alpha1.Database{}).SetupWebhookWithManager(mgr); err != nil {
 			setupLog.Error(err, "unable to create webhook", "webhook", "Database")
+			os.Exit(1)
+		}
+		if err = (&ndbv1alpha1.ContainerDatabase{}).SetupWebhookWithManager(mgr); err != nil {
+			setupLog.Error(err, "unable to create webhook", "webhook", "ContainerDatabase")
 			os.Exit(1)
 		}
 	}

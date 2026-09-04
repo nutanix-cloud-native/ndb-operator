@@ -10,6 +10,7 @@ COPY go.mod go.mod
 COPY go.sum go.sum
 # cache deps before building and copying source so that we don't need to re-download as much
 # and so that source changes don't invalidate our downloaded layer
+COPY third_party/era-airavata-go-client/ third_party/era-airavata-go-client/
 RUN go mod download
 
 # Copy the go source
@@ -17,6 +18,7 @@ COPY api/ api/
 COPY common/ common/
 COPY controllers/ controllers/
 COPY ndb_api/ ndb_api/
+COPY ndb_api_v4/ ndb_api_v4/
 COPY ndb_client/ ndb_client/
 COPY controller_adapters/ controller_adapters/
 COPY main.go main.go
